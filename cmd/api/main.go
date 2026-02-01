@@ -1,8 +1,15 @@
 package main
 
-import "fmt"
+import (
+	"database/sql"
+	"log"
+)
 
 func main() {
-	fmt.Println("Hello World")
+	db, err := sql.Open("sqlite3", "./database.db")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
 
 }
